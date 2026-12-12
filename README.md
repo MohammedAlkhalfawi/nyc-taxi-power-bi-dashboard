@@ -51,4 +51,4 @@ Data source
 NYC Taxi & Limousine Commission (TLC) yellow taxi trip records, 2019–2020 (sampled).
 Author
 Mohammed Alkhalfawi: Computer Science student at Zarqa University, aspiring data analyst.
-LinkedIn
+https://www.linkedin.com/in/mohammedalkhalfawi/
