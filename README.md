@@ -2,9 +2,9 @@ NYC Taxi Trips & Revenue Dashboard (2019–2020)
 A three-page Power BI report that shows how COVID-19 hit NYC yellow taxi trips and revenue in 2020 compared with 2019, where the losses were biggest, and whether demand recovered by the end of the year.
 ![Overview page](01-overview-2020.png)
 Key findings
-Trips in 2020 were 71.1% lower than in 2019, and in December they were still 78.3% below December 2019.
-The sharpest drop came in April 2020 (-96.6%). No month recovered above -76% for the rest of the year.
-Manhattan is where almost all trips start (44,524 of 48,791 trips in the 2020 sample).
+Trips in 2020 were 71.1% lower than in 2019, and in December they were still 79.4% below December 2019.
+The sharpest drop came in April 2020 (-96.6%). From April on, every month stayed at least 76% below 2019, so there was no real recovery in 2020.
+Manhattan is where almost all trips start: 44,524 of 48,791 sampled trips in 2020 (about 91%).
 The busiest zones (Upper East Side, Midtown, Penn Station) lost roughly 67–74% of their trips. JFK Airport was among the biggest losers.
 Credit card is the most common payment method, and card riders tipped about the same in both years (22.6% in 2019, 23.4% in 2020).
 > The data is a **sample of 1 trip in 500**, so absolute numbers are small. The percentage changes are the main message.
@@ -17,7 +17,7 @@ Story	One headline sentence, which places lost the most trips, and when the drop
 ![Story page](03-story.png)
 What I did
 1. Data cleaning in Power Query
-Started from 217,908 trip rows.
+Started from 217,911 trips (the 1-in-500 sample). Row counts after each rule: 217,908 after the first rule, then 217,378, then 217,338.
 Removed trips with a negative `total_amount` (217,378 left).
 Removed trips where the drop-off time was before the pickup time (217,338 left).
 Kept trips with 0 miles on purpose: a passenger may cancel right after the meter starts, so the trip really happened.
@@ -48,7 +48,11 @@ Files
 `nyc-taxi-dashboard.pbix`: the full Power BI report (open with Power BI Desktop)
 `01-overview-2020.png`, `02-places-2020.png`, `03-story.png`: screenshots of the three pages
 Data source
-NYC Taxi & Limousine Commission (TLC) yellow taxi trip records, 2019–2020 (sampled).
+Source: NYC Taxi & Limousine Commission (TLC) Trip Record Data: yellow taxi trips, 1 January 2019 to 31 December 2020, plus the Taxi Zone Lookup Table.
+Sample: the full record has 109,047,518 trips. This project uses a fixed 1-in-500 sample (217,911 trips), so totals are about 1/500 of the real ones. Shares, averages, and percentage changes (like the 71% drop) stay close to the real values.
+Terms: NYC Open Data, public and free to use.
+Copy used: monthly CSV copies of the TLC files from the DataTalksClub `nyc-tlc-data` repository.
+The raw data is not included in this repository. Download it from the sources above.
 Author
 Mohammed Alkhalfawi: Computer Science student at Zarqa University, aspiring data analyst.
 https://www.linkedin.com/in/mohammedalkhalfawi/
